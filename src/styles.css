@@ -27,7 +27,14 @@ select {
   margin: 0 auto;
   padding: 18px 20px 48px;
 }
-
+.topbar button {
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: red;
+  color: white;
+}
 .topbar {
   position: sticky;
   top: 0;
@@ -219,7 +226,7 @@ select {
   font-size: 14px;
   line-height: 1.5;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

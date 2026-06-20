@@ -33,6 +33,7 @@ const App = () => {
     return product.filter((item) => {
       const matchesCategory =
         selectedCategory === 'all' || item.category === selectedCategory
+
       const matchesSearch =
         searchTerm.trim() === '' ||
         item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -41,6 +42,22 @@ const App = () => {
       return matchesCategory && matchesSearch
     })
   }, [product, selectedCategory, searchTerm])
+
+  const token = localStorage.getItem('token')
+
+  if (!token) {
+    return (
+      <div
+        style={{
+          textAlign: 'center',
+          marginTop: '100px',
+          fontSize: '24px',
+        }}
+      >
+        <h1>Please Login First</h1>
+      </div>
+    )
+  }
 
   return (
     <div className="page">
@@ -55,7 +72,6 @@ const App = () => {
 
         <div className="search-area">
           <label className="search-box">
-            <span className="sr-only">Search products</span>
             <input
               type="text"
               placeholder="Search products or descriptions..."
@@ -65,7 +81,6 @@ const App = () => {
           </label>
 
           <label className="filter-box">
-            <span className="sr-only">Filter by category</span>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
@@ -78,6 +93,15 @@ const App = () => {
             </select>
           </label>
         </div>
+
+        <button
+          onClick={() => {
+            localStorage.removeItem('token')
+            window.location.reload()
+          }}
+        >
+          Logout
+        </button>
       </header>
 
       <section className="hero">
@@ -99,28 +123,33 @@ const App = () => {
             <p>
               Showing <strong>{filteredProducts.length}</strong> products
             </p>
-            <p className="results-note">Use search and category filter to narrow results</p>
+            <p className="results-note">
+              Use search and category filter to narrow results
+            </p>
           </div>
 
           <main className="grid">
-            {filteredProducts.map((items) => {
-              return (
-                <article className="card" key={items.id}>
-                  <div className="image-wrap">
-                    <img src={items.image} alt={items.title} />
+            {filteredProducts.map((items) => (
+              <article className="card" key={items.id}>
+                <div className="image-wrap">
+                  <img src={items.image} alt={items.title} />
+                </div>
+
+                <div className="card-body">
+                  <p className="category">{items.category}</p>
+
+                  <h3>{items.title}</h3>
+
+                  <p className="description">{items.description}</p>
+
+                  <div className="footer-row">
+                    <span className="price">${items.price}</span>
+
+                    <button type="button">View</button>
                   </div>
-                  <div className="card-body">
-                    <p className="category">{items.category}</p>
-                    <h3>{items.title}</h3>
-                    <p className="description">{items.description}</p>
-                    <div className="footer-row">
-                      <span className="price">${items.price}</span>
-                      <button type="button">View</button>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
+                </div>
+              </article>
+            ))}
           </main>
         </>
       )}
